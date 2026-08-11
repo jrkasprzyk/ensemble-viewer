@@ -9,8 +9,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ## [Unreleased]
 
 ### Added
+- **CI** — GitHub Actions workflow runs `npm test` and `npm run build` on push/PR to `main`
+- **Dependabot** — weekly version updates for npm and github-actions ecosystems
 
 ### Fixed
+- **`FileDropzone.test.jsx`** — window-drop test used `DataTransfer`/`DragEvent`, neither implemented by jsdom; replaced with a plain `Event` carrying the `dataTransfer.files` shape the component actually reads
 
 ## [0.2.1] — 2026-06-25
 
