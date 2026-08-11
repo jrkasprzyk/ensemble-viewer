@@ -168,10 +168,11 @@ describe('FileDropzone — examples manifest loading', () => {
     )
 
     // Simulate a window-level drop of a second RDF file.
+    // jsdom implements neither DataTransfer nor DragEvent, so fake just the
+    // `.dataTransfer.files` shape the component reads.
     const rdfFile = new File(['rdf'], 'second.rdf', { type: 'application/xml' })
-    const dataTransfer = new DataTransfer()
-    dataTransfer.items.add(rdfFile)
-    const dropEvent = new DragEvent('drop', { dataTransfer, bubbles: true })
+    const dropEvent = new Event('drop', { bubbles: true })
+    dropEvent.dataTransfer = { files: [rdfFile] }
     window.dispatchEvent(dropEvent)
 
     // The latest onRdf (onRdf2) must be called — not the stale initial onRdf1.
